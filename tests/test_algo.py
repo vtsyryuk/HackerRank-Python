@@ -1,8 +1,5 @@
 import unittest
 
-from nose.tools import assert_equal
-from parameterized import parameterized
-
 
 class TestAlgo(unittest.TestCase):
     @staticmethod
@@ -21,33 +18,35 @@ class TestAlgo(unittest.TestCase):
                 return True
         return False
 
-    @parameterized.expand([
-        (1, "Weird"),
-        (2, "Not Weird"),
-        (3, "Weird"),
-        (4, "Not Weird"),
-        (5, "Weird"),
-        (6, "Weird"),
-        (7, "Weird"),
-        (8, "Weird"),
-        (20, "Weird"),
-        (21, "Weird"),
-        (22, "Not Weird"),
-        (23, "Weird"),
-        (24, "Not Weird")
-    ])
-    def test_something(self, num, expected):
-        assert_equal(self.isWeird(num), expected)
+    def test_something(self):
+        cases = [
+            (1, "Weird"),
+            (2, "Not Weird"),
+            (3, "Weird"),
+            (4, "Not Weird"),
+            (5, "Weird"),
+            (6, "Weird"),
+            (7, "Weird"),
+            (8, "Weird"),
+            (20, "Weird"),
+            (21, "Weird"),
+            (22, "Not Weird"),
+            (23, "Weird"),
+            (24, "Not Weird"),
+        ]
+        for num, expected in cases:
+            with self.subTest(num=num):
+                self.assertEqual(self.isWeird(num), expected)
 
     def test_leap_year(self):
-        assert_equal(False, self.is_leap(1900))
-        assert_equal(True, self.is_leap(2000))
-        assert_equal(True, self.is_leap(2400))
-        assert_equal(False, self.is_leap(1800))
-        assert_equal(False, self.is_leap(2100))
-        assert_equal(False, self.is_leap(2200))
-        assert_equal(False, self.is_leap(2300))
-        assert_equal(False, self.is_leap(2500))
+        self.assertEqual(False, self.is_leap(1900))
+        self.assertEqual(True, self.is_leap(2000))
+        self.assertEqual(True, self.is_leap(2400))
+        self.assertEqual(False, self.is_leap(1800))
+        self.assertEqual(False, self.is_leap(2100))
+        self.assertEqual(False, self.is_leap(2200))
+        self.assertEqual(False, self.is_leap(2300))
+        self.assertEqual(False, self.is_leap(2500))
 
     @staticmethod
     def wrap(string, max_width):
@@ -64,8 +63,8 @@ class TestAlgo(unittest.TestCase):
         return lines
 
     def test_wrap(self):
-        expected = ['ABCD', 'EFGH', 'IJKL', 'IMNO', 'QRST', 'UVWX', 'YZ']
-        assert_equal(expected, self.wrap('ABCDEFGHIJKLIMNOQRSTUVWXYZ', 4))
+        expected = ["ABCD", "EFGH", "IJKL", "IMNO", "QRST", "UVWX", "YZ"]
+        self.assertEqual(expected, self.wrap("ABCDEFGHIJKLIMNOQRSTUVWXYZ", 4))
 
     @staticmethod
     def sym_diff(mlist, nlist):
@@ -76,13 +75,17 @@ class TestAlgo(unittest.TestCase):
         return sorted(diff1.union(diff2))
 
     def test_sym_diff(self):
-        assert_equal([], self.sym_diff([], []))
-        assert_equal([], self.sym_diff([1], [1]))
-        assert_equal([1], self.sym_diff([1], []))
-        assert_equal([1], self.sym_diff([], [1]))
-        assert_equal(sorted({5, 9, 11, 12}), self.sym_diff([2, 4, 2, 9, 5, 9], [2, 4, 11, 12]))
-        assert_equal(sorted({5, 9, 11, 12}), self.sym_diff([2, 4, 11, 9, 2], [2, 4, 5, 12]))
+        self.assertEqual([], self.sym_diff([], []))
+        self.assertEqual([], self.sym_diff([1], [1]))
+        self.assertEqual([1], self.sym_diff([1], []))
+        self.assertEqual([1], self.sym_diff([], [1]))
+        self.assertEqual(
+            sorted({5, 9, 11, 12}), self.sym_diff([2, 4, 2, 9, 5, 9], [2, 4, 11, 12])
+        )
+        self.assertEqual(
+            sorted({5, 9, 11, 12}), self.sym_diff([2, 4, 11, 9, 2], [2, 4, 5, 12])
+        )
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     unittest.main()

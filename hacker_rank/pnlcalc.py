@@ -1,6 +1,8 @@
 class HackerRankPnlCalculator(object):
     @staticmethod
-    def calculate_pnl(closes: dict, positions: dict, currency_mapping: list, fx_rates: dict) -> float:
+    def calculate_pnl(
+        closes: dict, positions: dict, currency_mapping: list, fx_rates: dict
+    ) -> float:
         """
         Parameters
         ----------

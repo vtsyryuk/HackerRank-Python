@@ -16,7 +16,8 @@ Until activation, the analysis job is visibly skipped and the run summary states
 
 Scanner inputs: `coverage.xml`. The workflow uploads these for the analysis job with one-day retention. Coverage comes from the existing test suite, not synthetic or estimated values.
 
-
+The verification job uses Python 3.15 and the locked uv development dependencies,
+as described in the [development instructions](../README.md#development).
 
 After activation, make `SonarCloud analysis and quality gate` a required check in GitHub branch protection if desired. Do not require that job for untrusted PRs whose analysis is intentionally skipped.
 

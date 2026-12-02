@@ -1,3 +1,14 @@
 # Project exclude paths
 /venv/
 /junit/
+/.venv/
+/.pytest_cache/
+/.ruff_cache/
+/build/
+/dist/
+/*.egg-info/
+__pycache__/
+*.py[cod]
+/coverage.xml
+/test-results.xml
+/.coverage
